@@ -91,6 +91,19 @@
       display: flex;
       align-items: center;
       gap: 12px;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      border-radius: var(--radius-md);
+      padding: 3px 6px 3px 3px;
+      margin: -3px 0 -3px -3px;
+      transition: background 0.14s ease, transform 0.12s ease;
+    }
+    .brand:hover {
+      background: var(--bg-subtle);
+    }
+    .brand:active {
+      transform: scale(0.985);
     }
     .brand-mark {
       width: 36px;
@@ -103,6 +116,61 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      transition: background 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+    .brand:hover .brand-mark {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px var(--blue-soft);
+    }
+    body.topbar-hidden .topbar {
+      display: none !important;
+    }
+    .topbar-restore-btn {
+      position: fixed;
+      left: 50%;
+      bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+      transform: translateX(-50%);
+      z-index: 85;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px 9px 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--blue);
+      background: var(--bg-card);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.24), 0 2px 8px rgba(37, 99, 235, 0.18);
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+    }
+    .topbar-restore-btn:hover {
+      background: var(--blue-soft);
+      transform: translateX(-50%) translateY(-2px);
+    }
+    .topbar-restore-btn:active {
+      transform: translateX(-50%) scale(0.97);
+    }
+    .topbar-restore-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: var(--blue-soft);
+      border: 1px solid var(--blue-border);
+      color: var(--blue);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    body.topbar-hidden:not(.setup-gate) .topbar-restore-btn {
+      display: inline-flex;
+    }
+    body.topbar-hidden:not(.setup-gate) .main {
+      padding-bottom: 84px;
     }
     .brand h1 {
       font-size: 1.02rem;
@@ -910,7 +978,7 @@
     }
     @media print {
       @page { size: A4; margin: 12mm; }
-      .topbar, .span-nav-bar, .no-print, #toast { display: none !important; }
+      .topbar, .span-nav-bar, .topbar-restore-btn, .no-print, #toast { display: none !important; }
       body { background: #ffffff !important; color: #0f172a !important; }
       .main-shell, .view-root { padding: 0 !important; margin: 0 !important; max-width: none !important; }
       .card { box-shadow: none !important; break-inside: avoid; border-color: #cbd5e1 !important; }
@@ -3258,6 +3326,18 @@
       color: #f8fafc;
       border: 1px solid #38bdf8;
     }
+    html[data-theme="tokyo"] .topbar-restore-btn {
+      background: rgba(36, 40, 59, 0.96);
+      border-color: #7aa2f7;
+      color: #c0caf5;
+      box-shadow: 0 10px 28px rgba(8, 9, 15, 0.72), 0 0 0 1px rgba(122, 162, 247, 0.25);
+    }
+    html[data-theme="dark"] .topbar-restore-btn {
+      background: rgba(17, 24, 39, 0.96);
+      border-color: #38bdf8;
+      color: #f1f5f9;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(56, 189, 248, 0.25);
+    }
     html[data-theme="tokyo"] .calc-live-badge {
       background: #7aa2f7;
       color: #16161e;
@@ -3413,7 +3493,7 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div class="topbar-head">
-        <div class="brand">
+        <div id="btn-hide-topbar" class="brand" role="button" tabindex="0" aria-label="Hide top panel" title="Tap to hide top panel for more screen space">
           <div class="brand-mark" aria-hidden="true">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
               <path d="M2 7h20"></path>
@@ -3563,6 +3643,21 @@
       <nav id="span-nav" class="span-nav" role="tablist" aria-label="Spans and Summary"></nav>
     </div>
   </header>
+
+  <!-- Floating Bottom Button to Restore Hidden Top Panel -->
+  <button id="btn-show-topbar" type="button" class="topbar-restore-btn no-print" aria-label="Show top panel" title="Tap to show top panel">
+    <span class="topbar-restore-icon" aria-hidden="true">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M2 7h20"></path>
+        <path d="M2 10 Q12 18 22 10"></path>
+        <polygon points="4,12 2,17 6,17"></polygon>
+        <polygon points="12,15 10,20 14,20"></polygon>
+        <polygon points="20,12 18,17 22,17"></polygon>
+      </svg>
+    </span>
+    <span>Show Top Panel</span>
+    <span aria-hidden="true" style="font-size:0.72rem;opacity:0.85;">&#9650;</span>
+  </button>
 
   <!-- ==================== MAIN WORKSPACE ==================== -->
   <main class="main">
@@ -20029,6 +20124,31 @@ ${cTag('html')}`;
           syncThemeMeta();
         }
       } catch (e) {}
+
+      // ==================== COLLAPSIBLE TOP PANEL (MOBILE / FULL-VIEW TOGGLE) ====================
+      const btnHideTopbar = document.getElementById('btn-hide-topbar');
+      const btnShowTopbar = document.getElementById('btn-show-topbar');
+
+      function setTopbarHidden(hidden) {
+        document.body.classList.toggle('topbar-hidden', !!hidden);
+        if (hidden) {
+          const matPop = document.getElementById('material-popover');
+          if (matPop) matPop.classList.remove('open');
+        }
+      }
+
+      if (btnHideTopbar) {
+        btnHideTopbar.addEventListener('click', () => setTopbarHidden(true));
+        btnHideTopbar.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            setTopbarHidden(true);
+          }
+        });
+      }
+      if (btnShowTopbar) {
+        btnShowTopbar.addEventListener('click', () => setTopbarHidden(false));
+      }
 
       // Dynamic Web App Manifest for Add-to-Home-Screen (iPhone Safari & Desktop PWA)
       try {
